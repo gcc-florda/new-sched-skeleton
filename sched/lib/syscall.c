@@ -124,7 +124,7 @@ sys_sleep(uint32_t n)
 int
 sys_getpriority(envid_t envid)
 {
-	return syscall(SYS_getpriority, 1, envid, 0, 0, 0, 0);
+	return syscall(SYS_getpriority, 0, envid, 0, 0, 0, 0);
 }
 
 int
@@ -138,7 +138,7 @@ envid_t
 sys_thread_create(void *entry, void *ustack_top)
 {
 	return syscall(SYS_thread_create,
-	               1,
+	               0,
 	               (uint32_t) entry,
 	               (uint32_t) ustack_top,
 	               0,
